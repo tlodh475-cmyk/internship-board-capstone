@@ -10,7 +10,7 @@ const { rateLimit } = require('./security');
  * 400 VALIDATION_ERROR (details: [{ field, message }]), 404 NOT_FOUND,
  * 409 APPLICATIONS_CLOSED or DUPLICATE_APPLICATION, 429 RATE_LIMITED
  */
-function applicationsRouter(db, { limit = { windowMs: 10 * 60 * 1000, max: 5 } } = {}) {
+function applicationsRouter(db, { limit = { windowMs: 10 * 60 * 1000, max: 50 }, logger } = {}) {
   const router = express.Router();
 
   router.post('/api/internships/:id/applications', rateLimit(limit), (req, res) => {
