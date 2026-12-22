@@ -41,6 +41,7 @@ function createApp(db, options = {}) {
   const app = express();
   app.disable('x-powered-by');
   app.use(requestId());
+  app.set('trust proxy', 1);
   app.use(securityHeaders());
   app.use('/api', healthRouter(db));
   app.use(requestLogger(logger));
